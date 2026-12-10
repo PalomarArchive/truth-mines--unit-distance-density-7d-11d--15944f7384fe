@@ -1,0 +1,76 @@
+{
+  "title": "Unconditional Measurable Unit-Distance Density and Chromatic Number Bounds in R^7 and R^11 (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving unconditional record upper bounds on the supreme centered-cube upper density m_1(R^d) of Lebesgue-measurable unit-distance-avoiding sets and lower bounds on the measurable chromatic number chi_m(R^d) in dimensions 7 and 11: m_1(R^7) <= 1833 / 200000 = 0.009165 (chi_m(R^7) >= 110, improving Crocker 108 and Davies 98) and m_1(R^11) <= 3333 / 5000000 = 0.0006666 (chi_m(R^11) >= 1501, improving Crocker 1492 and Davies 1384). Both proofs use a shared dimension-generic torus Parseval autocorrelation, scale-derivative transfer, and planar integer hypermetric spectral-dual framework coupled to original rational certificates verified purely in Lean's kernel via decide +kernel (zero native_decide, zero sorry outside Challenge.lean, standard axioms only). Trust boundary: Lean proves the measurable bounds m_1(R^d) and chi_m(R^d); transferring chi_m(R^d) to the ordinary chromatic number chi(R^d) relies externally on Davies (arXiv:2610.12301, d >= 5), which is not formalized here.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "unit distance graph",
+    "measurable chromatic number",
+    "Hadwiger-Nelson problem",
+    "distance-avoiding sets",
+    "spectral linear programming",
+    "hypermetric inequalities",
+    "ultraspherical functions",
+    "verified certificate"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1112/S0025579300004903",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4171/JEMS/236",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.0808.1822",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00454-015-9668-z",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1401.6140",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s10107-020-01562-6",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1804.09099",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2609.20436",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.12301",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23452776",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}
