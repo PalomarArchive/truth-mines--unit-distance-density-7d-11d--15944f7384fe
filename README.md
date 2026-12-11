@@ -6,10 +6,12 @@ $$m_1(\mathbb{R}^7) \le \frac{1833}{200000} = 0.009165 < \frac{1}{109}, \qquad \
 
 $$m_1(\mathbb{R}^{11}) \le \frac{3333}{5000000} = 0.0006666 < \frac{1}{1500}, \qquad \chi_m(\mathbb{R}^{11}) \ge 1501.$$
 
-| Dimension | Best prior published (Davies, Oct 2026) | Prior Arb certificate (Crocker, Oct 2026) | This Lean 4 proof | Gain in $\chi_m(\mathbb{R}^d)$ |
+| Dimension | Cited preprint bound (Davies, Oct 2026) | Cited Arb certificate (Crocker, Oct 2026) | This Lean 4 proof | Improvement over cited bounds |
 | --- | --- | --- | --- | --- |
-| $d = 7$ | $m_1 \le 0.010261216$, $\chi_m \ge 98$ | $m_1 \le 0.0093374777402$, $\chi_m \ge 108$ | $m_1 \le \frac{1833}{200000} = 0.009165$, $\chi_m \ge 110$ | $+2$ over Crocker, $+12$ over Davies |
-| $d = 11$ | $m_1 \le 0.00072303784$, $\chi_m \ge 1384$ | $m_1 \le 0.000670498338$, $\chi_m \ge 1492$ | $m_1 \le \frac{3333}{5000000} = 0.0006666$, $\chi_m \ge 1501$ | $+9$ over Crocker, $+117$ over Davies |
+| $d = 7$ | $m_1 \le 0.010261216$, $\chi_m \ge 98$ | $m_1 \le 0.0093374777402$, $\chi_m \ge 108$ | $m_1 \le \frac{1833}{200000} = 0.009165$, $\chi_m \ge 110$ | $-0.001096216$ in $m_1$ ($+12$ in $\chi_m$) vs. Davies; $-0.0001724777402$ in $m_1$ ($+2$ in $\chi_m$) vs. Crocker |
+| $d = 11$ | $m_1 \le 0.00072303784$, $\chi_m \ge 1384$ | $m_1 \le 0.000670498338$, $\chi_m \ge 1492$ | $m_1 \le \frac{3333}{5000000} = 0.0006666$, $\chi_m \ge 1501$ | $-0.00005643784$ in $m_1$ ($+117$ in $\chi_m$) vs. Davies; $-0.000003898338$ in $m_1$ ($+9$ in $\chi_m$) vs. Crocker |
+
+> **Scope of Literature Comparisons:** The comparisons above are restricted to the cited benchmarks of Davies ([arXiv:2610.12301](https://arxiv.org/abs/2610.12301)) and Crocker ([doi:10.5281/zenodo.23452776](https://doi.org/10.5281/zenodo.23452776)), together with the earlier cited works of Bachoc–Passuello–Thiery (2015) and DeCorte–de Oliveira Filho–Vallentin (2022). No exhaustive literature search has been performed to determine whether tighter bounds exist elsewhere; broader literature-wide priority beyond these cited benchmarks is unknown.
 
 > **Trust Boundary Disclosure (Measurable vs. Ordinary Chromatic Number):**
 > Every theorem in this repository is proved unconditionally in Lean 4 for **Lebesgue-measurable** unit-distance-avoiding sets (`NullMeasurableSet A volume`) and **Lebesgue-measurable** colorings (`IsMeasurableUnitDistanceColoring`), establishing bounds on $m_1(\mathbb{R}^d)$ and $\chi_m(\mathbb{R}^d)$. Transferring $\chi_m(\mathbb{R}^7) \ge 110$ and $\chi_m(\mathbb{R}^{11}) \ge 1501$ to the **ordinary** (possibly non-measurable) chromatic number $\chi(\mathbb{R}^d)$ relies externally on James Davies's theorem $\chi(\mathbb{R}^d) = \chi_m(\mathbb{R}^d)$ for $d \ge 5$ ([arXiv:2610.12301](https://arxiv.org/abs/2610.12301)), which is **not** formalized in this package. No theorem in `Challenge.lean` or `Solution.lean` claims a bound on ordinary $\chi(\mathbb{R}^d)$.
@@ -60,9 +62,14 @@ lake build Challenge Solution
 lake comparator --config comparator.json
 ```
 
-## Provenance, Prior Work, and License
+## Provenance, Contributions, Prior Work, and License
 
-All Lean source files, spectral-dual proofs, and both rational planar-hypermetric certificates (`Dim7` and `Dim11`) in this repository are original work by Toru Tanaka and contain no reused third-party certificate data or code.
+This repository is a self-contained Lean 4.35.0 formalization with original rational planar-hypermetric certificates (`Dim7` and `Dim11`) and contains no reused third-party certificate data or code. Consistent with the structured disclosure in [`formalization.yaml`](formalization.yaml):
+
+- **Human author and responsible maintainer:** **Toru Tanaka** holds project direction, human oversight, and review/verification responsibility as the responsible human author and maintainer.
+- **AI agent contributions:** Agentic LLM workflows operating under Toru Tanaka's supervision materially contributed to the mathematical formulation of the shared torus Parseval, scale-derivative, and planar integer hypermetric dual framework, the numerical discovery of the rational spectral-dual certificates, the Lean 4.35.0 formalization of all proof and kernel-checked interval certificate modules, and standalone repository packaging and preflight auditing.
+- **Verification and review status:** All 9 theorems in `Challenge.lean` are mechanically verified by Lean 4.35.0's kernel and Palomar Comparator using only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). No independent human mathematical peer review has been performed yet.
+- **Prior work and priority scope:** A live Palomar Registry catalog check on 2026-12-10 found no prior formalization of unit-distance upper density bounds or measurable chromatic number bounds in $\mathbb{R}^7$ or $\mathbb{R}^{11}$. Reported improvements are strictly relative to the cited benchmarks below (Davies 2026 and Crocker 2026, as well as the earlier bounds of Bachoc–Passuello–Thiery 2015 and DeCorte–de Oliveira Filho–Vallentin 2022); broader literature-wide priority beyond the cited benchmarks is unknown.
 
 ### References
 

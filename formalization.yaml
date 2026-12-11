@@ -3,18 +3,22 @@ version: v0.4
 project:
   name: "Unconditional Measurable Unit-Distance Density and Chromatic Number Bounds in R^7 and R^11"
   description: >-
-    Standalone Lean 4.35.0 formalization over Mathlib proving new unconditional record upper bounds
-    on the supreme centered-cube upper density m_1(R^d) of Lebesgue-measurable unit-distance-avoiding
+    Standalone Lean 4.35.0 formalization over Mathlib proving unconditional upper bounds on the
+    supreme centered-cube upper density m_1(R^d) of Lebesgue-measurable unit-distance-avoiding
     sets and consequent lower bounds on the measurable chromatic number chi_m(R^d) in dimensions
     d = 7 and d = 11.
     In dimension 7, we prove m_1(R^7) <= 1833 / 200000 = 0.009165 < 1 / 109 and
-    chi_m(R^7) >= 110, strictly improving Crocker (Zenodo, Oct 2026: m_1(R^7) <= 0.0093374777402,
-    chi_m(R^7) >= 108) by +2 colors and Davies (arXiv:2610.12301, Oct 2026: m_1(R^7) <= 0.010261216,
-    chi_m(R^7) >= 98) by +12 colors.
+    chi_m(R^7) >= 110, strictly improving Davies's cited bound (arXiv:2610.12301, Oct 2026:
+    m_1(R^7) <= 0.010261216, chi_m(R^7) >= 98) by 0.001096216 in density (+12 colors) and
+    Crocker's cited Arb certificate (Zenodo, Oct 2026: m_1(R^7) <= 0.0093374777402,
+    chi_m(R^7) >= 108) by 0.0001724777402 in density (+2 colors).
     In dimension 11, we prove m_1(R^11) <= 3333 / 5000000 = 0.0006666 < 1 / 1500 and
-    chi_m(R^11) >= 1501, strictly improving Crocker (Zenodo, Oct 2026: m_1(R^11) <= 0.000670498338,
-    chi_m(R^11) >= 1492) by +9 colors and Davies (arXiv:2610.12301, Oct 2026:
-    m_1(R^11) <= 0.00072303784, chi_m(R^11) >= 1384) by +117 colors.
+    chi_m(R^11) >= 1501, strictly improving Davies's cited bound (arXiv:2610.12301, Oct 2026:
+    m_1(R^11) <= 0.00072303784, chi_m(R^11) >= 1384) by 0.00005643784 in density (+117 colors)
+    and Crocker's cited Arb certificate (Zenodo, Oct 2026: m_1(R^11) <= 0.000670498338,
+    chi_m(R^11) >= 1492) by 0.000003898338 in density (+9 colors).
+    These comparisons are limited to the cited benchmarks; no exhaustive literature search has
+    been performed, and broader literature-wide priority beyond the cited bounds is unknown.
     Both proofs share a dimension-generic measure-theoretic, torus Parseval autocorrelation,
     scale-derivative transfer, and planar integer hypermetric spectral-dual framework, combined with
     exact ultraspherical radial kernels Omega_7 and Omega_11 and original pure-kernel rational dual
@@ -53,7 +57,7 @@ sources:
       dual certificates proving m_1(R^7) <= 1833 / 200000, chi_m(R^7) >= 110,
       m_1(R^11) <= 3333 / 5000000, and chi_m(R^11) >= 1501, together with non-vacuity
       exists_measurableUnitDistanceColoring for every dimension d. No third-party certificate data
-      or code is reused.
+      or code is reused. Broader literature-wide priority beyond the cited benchmarks is unknown.
   - title: "The realization of distances within sets in Euclidean space"
     type: paper
     id: "doi:10.1112/S0025579300004903"
@@ -77,7 +81,7 @@ sources:
       Introduced the Fourier-analytic linear programming / spectral dual method using Bessel
       radial kernels Omega_n to bound m_1(R^n).
   - title: "Fourier analysis, linear programming, and densities of distance avoiding sets in R^n"
-    type: preprint
+    type: paper
     id: "arxiv:0808.1822"
     location: "arXiv:0808.1822"
     authors:
@@ -99,7 +103,7 @@ sources:
       Strengthened spectral-LP bounds for m_1(R^d) via k-point / hypermetric constraints,
       establishing m_1(R^11) <= 0.00862918 and chi_m(R^11) >= 116.
   - title: "The density of sets avoiding distance 1 in Euclidean space"
-    type: preprint
+    type: paper
     id: "arxiv:1401.6140"
     location: "arXiv:1401.6140"
     authors:
@@ -122,7 +126,7 @@ sources:
       Developed the completely positive / copositive cone framework for unit-distance-avoiding
       sets, proving m_1(R^7) <= 0.02607820 and chi_m(R^7) >= 39.
   - title: "Complete positivity and distance-avoiding sets"
-    type: preprint
+    type: paper
     id: "arxiv:1804.09099"
     location: "arXiv:1804.09099"
     authors:
@@ -133,7 +137,7 @@ sources:
     note: >-
       Preprint version of DeCorte, Oliveira Filho, and Vallentin (Math. Program. 2022).
   - title: "New upper bounds for the chromatic numbers of Euclidean spaces"
-    type: preprint
+    type: paper
     id: "arxiv:2609.20436"
     location: "arXiv:2609.20436 (September 2026)"
     authors:
@@ -141,19 +145,21 @@ sources:
       - Nadezhda Glushkova
     relationship: background
     note: >-
-      Recent upper-bound context for Euclidean chromatic numbers (including chi(R^7) <= 1029).
+      Preprint providing recent upper-bound context for Euclidean chromatic numbers (including
+      chi(R^7) <= 1029).
   - title: "Measurable obstructions for unmeasurable colourings"
-    type: preprint
+    type: paper
     id: "arxiv:2610.12301"
     location: "arXiv:2610.12301 (October 2026)"
     authors:
       - James Davies
     relationship: background
     note: >-
-      Proves chi(Q^d) = chi(R^d) = chi_m(R^d) for all d >= 5 and obtains m_1(R^7) <= 0.010261216
-      (chi_m(R^7) >= 98) and m_1(R^11) <= 0.00072303784 (chi_m(R^11) >= 1384). Transferring our
-      Lean-proved measurable bounds chi_m(R^7) >= 110 and chi_m(R^11) >= 1501 to ordinary chi(R^d)
-      relies externally on Davies's theorem, which is NOT formalized in this repository.
+      Preprint proving chi(Q^d) = chi(R^d) = chi_m(R^d) for all d >= 5 and obtaining
+      m_1(R^7) <= 0.010261216 (chi_m(R^7) >= 98) and m_1(R^11) <= 0.00072303784
+      (chi_m(R^11) >= 1384). Cited as benchmark background; transferring our Lean-proved measurable
+      bounds chi_m(R^7) >= 110 and chi_m(R^11) >= 1501 to ordinary chi(R^d) relies externally on
+      Davies's theorem, which is NOT formalized in this repository.
   - title: "Improved density bounds for sets avoiding distance 1 in R^d, d = 6 to 23: certificates and checkers"
     type: other
     id: "doi:10.5281/zenodo.23452776"
@@ -162,10 +168,11 @@ sources:
       - Carson Crocker
     relationship: background
     note: >-
-      Prior numerical Arb certificates obtaining m_1(R^7) <= 46687388701 / 5000000000000 =
+      Cited Arb certificates obtaining m_1(R^7) <= 46687388701 / 5000000000000 =
       0.0093374777402 (chi_m(R^7) >= 108) and m_1(R^11) <= 335249169 / 500000000000 =
-      0.000670498338 (chi_m(R^11) >= 1492). Cited solely as prior-record background; our 7D and
-      11D rational certificates and Lean verification framework are 100% original.
+      0.000670498338 (chi_m(R^11) >= 1492). Cited solely as benchmark background; our 7D and
+      11D rational certificates and Lean verification framework contain no reused third-party
+      certificate data or code.
 status:
   scope: >-
     Complete sorry-free, unconditional Lean 4.35.0 formalization of all 9 headline theorems in
@@ -186,23 +193,30 @@ automation:
   methods:
     - method: agent
       tool_setup: >-
-        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
-        stages: (1) mathematical formulation of the shared torus Parseval, scale-derivative ladder,
+        Agentic LLM workflows operating under Toru Tanaka's project direction, human oversight,
+        and review/verification responsibility materially contributed to all stages:
+        (1) mathematical formulation of the shared torus Parseval, scale-derivative ladder,
         and planar integer hypermetric dual framework in R^7 and R^11, numerical discovery of the
-        original rational dual certificates, and Lean 4.35.0 formalization of all proof and
-        kernel-checked interval certificate modules; (2) independent audit of provenance,
+        original rational spectral-dual certificates, and Lean 4.35.0 formalization of all proof and
+        kernel-checked interval certificate modules; (2) automated audit of provenance,
         definitions, citations, and the measurable-vs-ordinary chromatic number trust boundary; and
-        (3) an Antigravity agent session packaging the standalone Palomar Comparator repository,
-        verifying live Crossref/DataCite/arXiv bibliography metadata, and running the deterministic
-        hygiene audit, remote Lean 4.35.0 build, #print axioms check, zero-_private Challenge check,
-        direct and renamed-module Palomar Comparator checks, and GitHub Actions mechanical preflight.
+        (3) Antigravity agent sessions packaging and maintaining the standalone Palomar Comparator
+        repository, verifying live Crossref/DataCite/arXiv/Zenodo bibliography metadata, and running
+        the deterministic hygiene audit, remote Lean 4.35.0 build, #print axioms check,
+        zero-_private Challenge check, direct and renamed-module Palomar Comparator checks, and
+        GitHub Actions mechanical preflight.
   notes: >-
-    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify every formal Lean proof
-    and check that all 9 theorem declarations in Solution.lean match Challenge.lean using only the
-    permitted standard axioms (propext, Classical.choice, Quot.sound). Literature comparisons
-    (Bachoc-Passuello-Thiery 2015, DeCorte-Oliveira Filho-Vallentin 2022, Davies 2026, Crocker
-    2026) and the external transfer from chi_m(R^d) to ordinary chi(R^d) via Davies
-    (arXiv:2610.12301) are bibliographic context and not verified by Lean's kernel.
+    Toru Tanaka serves as the responsible human author and maintainer, holding project direction,
+    human oversight, and review/verification responsibility, while AI agent workflows performed the
+    material mathematical formulation, spectral-dual certificate discovery, Lean 4 formalization,
+    and repository packaging detailed above. Lean's kernel (Lean 4.35.0) and Palomar Comparator
+    mechanically verify every formal Lean proof and check that all 9 theorem declarations in
+    Solution.lean match Challenge.lean using only the permitted standard axioms (propext,
+    Classical.choice, Quot.sound). Literature comparisons (Bachoc-Passuello-Thiery 2015,
+    DeCorte-Oliveira Filho-Vallentin 2022, Davies 2026, Crocker 2026) and the external transfer
+    from chi_m(R^d) to ordinary chi(R^d) via Davies (arXiv:2610.12301) are bibliographic context
+    and not verified by Lean's kernel; broader literature-wide priority beyond those cited
+    benchmarks is unknown.
 fidelity:
   divergences: >-
     All 9 theorems are proved unconditionally with zero external assumptions, and three
@@ -227,13 +241,15 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "Live Crossref/DataCite/arXiv bibliographic verification and deterministic standalone repository hygiene audit (not kernel-verified)"
+    - "Live Crossref/DataCite/arXiv/Zenodo bibliographic verification and deterministic standalone repository hygiene audit (not kernel-verified)"
     - "Mechanical Lean 4.35.0 kernel build, #print axioms check, zero-_private Challenge check, and direct + renamed-module Palomar Comparator verification on all 9 theorems"
   notes: >-
-    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
-    the workflow as responsible author and maintainer. A live Palomar Registry catalog check on
-    2026-12-10 found no prior formalization of unit-distance upper density bounds or measurable
-    chromatic number bounds in R^7 or R^11.
+    No independent human mathematical peer review has been performed yet; Toru Tanaka provided
+    project direction, human oversight, and review/verification responsibility as responsible human
+    author and maintainer. A live Palomar Registry catalog check on 2026-12-10 found no prior
+    formalization of unit-distance upper density bounds or measurable chromatic number bounds in
+    R^7 or R^11. No exhaustive broader literature search has been performed; broader
+    literature-wide priority beyond the cited benchmarks is unknown.
 alignment:
   namespace: UnitDistanceDensity7D11D
   statements:
@@ -251,7 +267,7 @@ alignment:
       lean: "UnitDistanceDensity7D11D.unitDistanceSupremeDensity_dim7_le_1833_div_200000"
       module: Challenge
       status: proved
-      note: "Strictly improves Crocker (2026, 0.0093374777402) and Davies (2026, 0.010261216); certified by 4 planar/collinear cuts across 19 radii and 2,687 kernel-checked subintervals."
+      note: "Strictly improves Davies's cited bound (2026, 0.010261216) by 0.001096216 and Crocker's cited bound (2026, 0.0093374777402) by 0.0001724777402; certified by 4 planar/collinear cuts across 19 radii and 2,687 kernel-checked subintervals; broader literature-wide priority is unknown."
     - source: "No Lebesgue-measurable k-coloring of R^7 avoids unit distance for k < 110"
       lean: "UnitDistanceDensity7D11D.not_exists_measurableUnitDistanceColoring_dim7_of_lt_110"
       module: Challenge
@@ -261,7 +277,7 @@ alignment:
       lean: "UnitDistanceDensity7D11D.measurableChromaticNumber_dim7_ge_110"
       module: Challenge
       status: proved
-      note: "Improves Crocker (>= 108) by +2 colors and Davies (>= 98) by +12 colors; transfer to ordinary chi(R^7) relies externally on Davies (arXiv:2610.12301) and is not formalized here."
+      note: "Improves Davies's cited bound (>= 98) by +12 colors and Crocker's cited bound (>= 108) by +2 colors (broader literature-wide priority is unknown); transfer to ordinary chi(R^7) relies externally on Davies (arXiv:2610.12301) and is not formalized here."
     - source: "Pointwise measurable upper density bound in R^11: d_bar(A) <= 3333 / 5000000 = 0.0006666"
       lean: "UnitDistanceDensity7D11D.upperCubeDensity_dim11_le_3333_div_5000000"
       module: Challenge
@@ -271,7 +287,7 @@ alignment:
       lean: "UnitDistanceDensity7D11D.unitDistanceSupremeDensity_dim11_le_3333_div_5000000"
       module: Challenge
       status: proved
-      note: "Strictly improves Crocker (2026, 0.000670498338) and Davies (2026, 0.00072303784); certified by 6 planar/collinear cuts across 22 radii and 6,271 kernel-checked subintervals."
+      note: "Strictly improves Davies's cited bound (2026, 0.00072303784) by 0.00005643784 and Crocker's cited bound (2026, 0.000670498338) by 0.000003898338; certified by 6 planar/collinear cuts across 22 radii and 6,271 kernel-checked subintervals; broader literature-wide priority is unknown."
     - source: "No Lebesgue-measurable k-coloring of R^11 avoids unit distance for k < 1501"
       lean: "UnitDistanceDensity7D11D.not_exists_measurableUnitDistanceColoring_dim11_of_lt_1501"
       module: Challenge
@@ -281,4 +297,4 @@ alignment:
       lean: "UnitDistanceDensity7D11D.measurableChromaticNumber_dim11_ge_1501"
       module: Challenge
       status: proved
-      note: "Improves Crocker (>= 1492) by +9 colors and Davies (>= 1384) by +117 colors; transfer to ordinary chi(R^11) relies externally on Davies (arXiv:2610.12301) and is not formalized here."
+      note: "Improves Davies's cited bound (>= 1384) by +117 colors and Crocker's cited bound (>= 1492) by +9 colors (broader literature-wide priority is unknown); transfer to ordinary chi(R^11) relies externally on Davies (arXiv:2610.12301) and is not formalized here."
